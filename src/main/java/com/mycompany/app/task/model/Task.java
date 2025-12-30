@@ -50,4 +50,33 @@ public class Task {
         return "Task [id=" + id + ", title=" + title + ", description=" + description + ", completed=" + completed
                 + "]";
     }
+
+    //* Siempre debemos sobreescribir tanto el equals y como el hashCode porque ambos son metodos que funcionan
+    //* en conjunto 
+    @Override
+    public int hashCode() {
+        final int prime = 31;
+        int result = 1;
+        result = prime * result + ((id == null) ? 0 : id.hashCode());
+        return result;
+    }
+
+    @Override
+    public boolean equals(Object obj) {
+        if (this == obj)
+            return true;
+        if (obj == null)
+            return false;
+        if (getClass() != obj.getClass())
+            return false;
+        Task other = (Task) obj;
+        if (id == null) {
+            if (other.id != null)
+                return false;
+        } else if (!id.equals(other.id))
+            return false;
+        return true;
+    }
+
+    
 }
